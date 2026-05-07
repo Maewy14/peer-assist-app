@@ -33,7 +33,7 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin, data: { username } },
         });
         if (error) throw error;
-        toast.success("Welcome to UniVent! 🎉");
+        toast.success("Welcome to Peer Assists App! 🎉");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -53,7 +53,7 @@ function AuthPage() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-primary shadow-glow">
             <Sparkles className="h-8 w-8 text-primary-foreground" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">UniVent</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Peer Assists App</h1>
           <p className="mt-1 text-sm text-muted-foreground">Your campus safe space ✨</p>
         </div>
 
@@ -87,10 +87,52 @@ function AuthPage() {
             <Button type="submit" disabled={busy} className="h-11 w-full rounded-2xl bg-gradient-primary text-primary-foreground shadow-glow hover:opacity-90">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : mode === "signin" ? "Sign in" : "Create account"}
             </Button>
+            {mode === "signin" && (
+              <ForgotPasswordLink />
+            )}
           </form>
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">By continuing, you agree to be kind. 💜</p>
       </div>
     </div>
+  );
+}
+
+function ForgotPasswordLink() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    if (!email) return toast.error("Enter your email");
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Check your email for a reset link 📧");
+    setOpen(false);
+  };
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="block w-full text-center text-xs font-medium text-primary hover:underline">
+        Forgot password?
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setOpen(false)}>
+          <div className="w-full max-w-sm rounded-3xl bg-card p-5 shadow-card" onClick={e => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold">Reset your password</h3>
+            <p className="mt-1 text-xs text-muted-foreground">We'll send a reset link to your email.</p>
+            <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@uni.edu" className="mt-3" />
+            <div className="mt-3 flex gap-2">
+              <Button variant="outline" className="flex-1 rounded-2xl" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button onClick={send} disabled={busy} className="flex-1 rounded-2xl bg-gradient-primary text-primary-foreground">
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send link"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

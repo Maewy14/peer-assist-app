@@ -14,20 +14,21 @@ import { Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export function CreatePostButton({ onCreated }: { onCreated?: () => void }) {
-  const { user } = useAuth();
+  const { user, anonymousMode } = useAuth();
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<string>("general");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [anonymous, setAnonymous] = useState(false);
   const [busy, setBusy] = useState(false);
+  const effectiveAnon = anonymousMode || anonymous;
 
   const submit = async () => {
     if (!user) return;
     if (!content.trim()) return toast.error("Write something first 💭");
     setBusy(true);
     const { error } = await supabase.from("posts").insert({
-      user_id: user.id, category, title: title.trim() || null, content: content.trim(), is_anonymous: anonymous,
+      user_id: user.id, category, title: title.trim() || null, content: content.trim(), is_anonymous: effectiveAnon,
     });
     setBusy(false);
     if (error) return toast.error(error.message);
@@ -61,9 +62,11 @@ export function CreatePostButton({ onCreated }: { onCreated?: () => void }) {
           <div className="flex items-center justify-between rounded-2xl bg-muted px-4 py-3">
             <div>
               <Label htmlFor="anon" className="text-sm font-medium">Post anonymously</Label>
-              <p className="text-xs text-muted-foreground">Hide your name from this post</p>
+              <p className="text-xs text-muted-foreground">
+                {anonymousMode ? "Anonymous mode is on for your account" : "Hide your name from this post"}
+              </p>
             </div>
-            <Switch id="anon" checked={anonymous} onCheckedChange={setAnonymous} />
+            <Switch id="anon" checked={effectiveAnon} disabled={anonymousMode} onCheckedChange={setAnonymous} />
           </div>
           <Button onClick={submit} disabled={busy} className="h-11 w-full rounded-2xl bg-gradient-primary text-primary-foreground shadow-glow">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Post"}

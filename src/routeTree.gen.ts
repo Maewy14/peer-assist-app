@@ -10,17 +10,25 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SettingsChangePasswordRouteImport } from './routes/settings.change-password'
+import { Route as SettingsChangeEmailRouteImport } from './routes/settings.change-email'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
 
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -53,6 +61,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsChangePasswordRoute = SettingsChangePasswordRouteImport.update({
+  id: '/change-password',
+  path: '/change-password',
+  getParentRoute: () => SettingsRoute,
+} as any)
+const SettingsChangeEmailRoute = SettingsChangeEmailRouteImport.update({
+  id: '/change-email',
+  path: '/change-email',
+  getParentRoute: () => SettingsRoute,
+} as any)
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/posts/$postId',
   path: '/posts/$postId',
@@ -66,8 +84,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
+  '/settings/change-email': typeof SettingsChangeEmailRoute
+  '/settings/change-password': typeof SettingsChangePasswordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,8 +97,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
+  '/settings/change-email': typeof SettingsChangeEmailRoute
+  '/settings/change-password': typeof SettingsChangePasswordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,8 +111,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
-  '/settings': typeof SettingsRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof SettingsRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
+  '/settings/change-email': typeof SettingsChangeEmailRoute
+  '/settings/change-password': typeof SettingsChangePasswordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,8 +126,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/notifications'
     | '/profile'
+    | '/reset-password'
     | '/settings'
     | '/posts/$postId'
+    | '/settings/change-email'
+    | '/settings/change-password'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -109,8 +139,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/notifications'
     | '/profile'
+    | '/reset-password'
     | '/settings'
     | '/posts/$postId'
+    | '/settings/change-email'
+    | '/settings/change-password'
   id:
     | '__root__'
     | '/'
@@ -119,8 +152,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/notifications'
     | '/profile'
+    | '/reset-password'
     | '/settings'
     | '/posts/$postId'
+    | '/settings/change-email'
+    | '/settings/change-password'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -130,7 +166,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfileRoute: typeof ProfileRoute
-  SettingsRoute: typeof SettingsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SettingsRoute: typeof SettingsRouteWithChildren
   PostsPostIdRoute: typeof PostsPostIdRoute
 }
 
@@ -141,6 +178,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -185,6 +229,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/change-password': {
+      id: '/settings/change-password'
+      path: '/change-password'
+      fullPath: '/settings/change-password'
+      preLoaderRoute: typeof SettingsChangePasswordRouteImport
+      parentRoute: typeof SettingsRoute
+    }
+    '/settings/change-email': {
+      id: '/settings/change-email'
+      path: '/change-email'
+      fullPath: '/settings/change-email'
+      preLoaderRoute: typeof SettingsChangeEmailRouteImport
+      parentRoute: typeof SettingsRoute
+    }
     '/posts/$postId': {
       id: '/posts/$postId'
       path: '/posts/$postId'
@@ -195,6 +253,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface SettingsRouteChildren {
+  SettingsChangeEmailRoute: typeof SettingsChangeEmailRoute
+  SettingsChangePasswordRoute: typeof SettingsChangePasswordRoute
+}
+
+const SettingsRouteChildren: SettingsRouteChildren = {
+  SettingsChangeEmailRoute: SettingsChangeEmailRoute,
+  SettingsChangePasswordRoute: SettingsChangePasswordRoute,
+}
+
+const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
+  SettingsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
@@ -202,7 +274,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   NotificationsRoute: NotificationsRoute,
   ProfileRoute: ProfileRoute,
-  SettingsRoute: SettingsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SettingsRoute: SettingsRouteWithChildren,
   PostsPostIdRoute: PostsPostIdRoute,
 }
 export const routeTree = rootRouteImport

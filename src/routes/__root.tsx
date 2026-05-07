@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth-context";
+import { ThemeProvider } from "@/lib/theme-context";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -74,10 +75,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "UniVent — A safe space for university students" },
+      { title: "Peer Assists App — A safe space for university students" },
       { name: "description", content: "Vent, ask for advice, and share guidance with fellow university students." },
-      { name: "author", content: "UniVent" },
-      { property: "og:title", content: "UniVent — A safe space for university students" },
+      { name: "author", content: "Peer Assists App" },
+      { property: "og:title", content: "Peer Assists App — A safe space for university students" },
       { property: "og:description", content: "Vent, ask for advice, and share guidance with fellow university students." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -115,10 +116,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Outlet />
-        <Toaster position="top-center" />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <Outlet />
+          <Toaster position="top-center" />
+        </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

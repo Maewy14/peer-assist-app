@@ -117,12 +117,22 @@ export function PostCard({ post, onChange }: { post: FeedPost; onChange?: () => 
         >
           {cat.emoji} {cat.label}
         </span>
-        {canDelete && (
-          <DropdownMenu>
-            <DropdownMenuTrigger onClick={e => e.stopPropagation()} className="rounded-full p-1 text-muted-foreground hover:bg-muted">
-              <MoreVertical className="h-4 w-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" onClick={e => e.stopPropagation()}>
+        <DropdownMenu>
+          <DropdownMenuTrigger onClick={e => e.stopPropagation()} className="rounded-full p-1 text-muted-foreground hover:bg-muted">
+            <MoreVertical className="h-4 w-4" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" onClick={e => e.stopPropagation()}>
+            {user && user.id !== post.user_id && (
+              <ReportPostDialog
+                postId={post.id}
+                trigger={
+                  <DropdownMenuItem onSelect={e => e.preventDefault()}>
+                    <Flag className="mr-2 h-4 w-4" /> Report
+                  </DropdownMenuItem>
+                }
+              />
+            )}
+            {canDelete && (
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <DropdownMenuItem onSelect={e => e.preventDefault()} className="text-destructive">
@@ -140,9 +150,9 @@ export function PostCard({ post, onChange }: { post: FeedPost; onChange?: () => 
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       {post.title && <h3 className="mb-1 font-semibold">{post.title}</h3>}
       <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">{post.content}</p>

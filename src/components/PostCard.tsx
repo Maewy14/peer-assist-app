@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
-import { Heart, MessageCircle, MoreVertical, Trash2 } from "lucide-react";
+import { Heart, MessageCircle, MoreVertical, Trash2, Flag } from "lucide-react";
 import { categoryMeta } from "@/lib/categories";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "sonner";
@@ -13,6 +13,7 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import { ReportPostDialog } from "@/components/ReportPostDialog";
 
 export type FeedPost = {
   id: string;

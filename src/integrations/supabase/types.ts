@@ -176,6 +176,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          anonymous_mode: boolean
           avatar_url: string | null
           bio: string | null
           created_at: string
@@ -185,6 +186,7 @@ export type Database = {
           username: string
         }
         Insert: {
+          anonymous_mode?: boolean
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
@@ -194,6 +196,7 @@ export type Database = {
           username: string
         }
         Update: {
+          anonymous_mode?: boolean
           avatar_url?: string | null
           bio?: string | null
           created_at?: string
@@ -201,6 +204,36 @@ export type Database = {
           id?: string
           updated_at?: string
           username?: string
+        }
+        Relationships: []
+      }
+      reports: {
+        Row: {
+          created_at: string
+          details: string | null
+          id: string
+          post_id: string
+          reason: string
+          reporter_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          post_id: string
+          reason: string
+          reporter_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          id?: string
+          post_id?: string
+          reason?: string
+          reporter_id?: string
+          status?: string
         }
         Relationships: []
       }

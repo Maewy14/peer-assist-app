@@ -97,3 +97,42 @@ function AuthPage() {
     </div>
   );
 }
+
+function ForgotPasswordLink() {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    if (!email) return toast.error("Enter your email");
+    setBusy(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    toast.success("Check your email for a reset link 📧");
+    setOpen(false);
+  };
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="block w-full text-center text-xs font-medium text-primary hover:underline">
+        Forgot password?
+      </button>
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setOpen(false)}>
+          <div className="w-full max-w-sm rounded-3xl bg-card p-5 shadow-card" onClick={e => e.stopPropagation()}>
+            <h3 className="text-lg font-semibold">Reset your password</h3>
+            <p className="mt-1 text-xs text-muted-foreground">We'll send a reset link to your email.</p>
+            <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@uni.edu" className="mt-3" />
+            <div className="mt-3 flex gap-2">
+              <Button variant="outline" className="flex-1 rounded-2xl" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button onClick={send} disabled={busy} className="flex-1 rounded-2xl bg-gradient-primary text-primary-foreground">
+                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send link"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

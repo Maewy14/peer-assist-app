@@ -3,7 +3,7 @@ import { Protected } from "@/components/Protected";
 import { MobileShell } from "@/components/MobileShell";
 import { AppHeader } from "@/components/AppHeader";
 import { useTheme } from "@/lib/theme-context";
-import { Mail, Lock, ChevronRight, Sun, Moon, LogOut } from "lucide-react";
+import { Mail, Lock, ChevronRight, LogOut } from "lucide-react";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger

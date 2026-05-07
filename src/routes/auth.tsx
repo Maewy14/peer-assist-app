@@ -87,6 +87,9 @@ function AuthPage() {
             <Button type="submit" disabled={busy} className="h-11 w-full rounded-2xl bg-gradient-primary text-primary-foreground shadow-glow hover:opacity-90">
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : mode === "signin" ? "Sign in" : "Create account"}
             </Button>
+            {mode === "signin" && (
+              <ForgotPasswordLink />
+            )}
           </form>
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">By continuing, you agree to be kind. 💜</p>

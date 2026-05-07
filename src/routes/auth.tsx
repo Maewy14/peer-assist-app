@@ -33,7 +33,7 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin, data: { username } },
         });
         if (error) throw error;
-        toast.success("Welcome to UniVent! 🎉");
+        toast.success("Welcome to Peer Assists App! 🎉");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -53,7 +53,7 @@ function AuthPage() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-primary shadow-glow">
             <Sparkles className="h-8 w-8 text-primary-foreground" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">UniVent</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Peer Assists App</h1>
           <p className="mt-1 text-sm text-muted-foreground">Your campus safe space ✨</p>
         </div>
 

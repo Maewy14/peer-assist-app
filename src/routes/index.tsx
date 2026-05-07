@@ -35,7 +35,7 @@ function Home() {
 
   return (
     <>
-      <AppHeader title="UniVent" subtitle="What's on campus today?" />
+      <AppHeader title="Peer Assists" subtitle="What's on campus today?" />
       <div className="sticky top-[88px] z-20 bg-background/80 px-5 py-2 backdrop-blur-xl">
         <div className="flex gap-2 overflow-x-auto pb-1">
           <Pill active={filter === "all"} onClick={() => setFilter("all")}>✨ All</Pill>

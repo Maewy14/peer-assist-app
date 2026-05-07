@@ -30,7 +30,7 @@ export type FeedPost = {
 
 export async function fetchFeed(userId: string, category?: string): Promise<FeedPost[]> {
   let query = supabase.from("posts")
-    .select("id,user_id,category,title,content,is_anonymous,created_at, profiles:profiles!posts_user_id_fkey(username,display_name,avatar_url)")
+    .select("id,user_id,category,title,content,is_anonymous,created_at")
     .order("created_at", { ascending: false })
     .limit(100);
   if (category) query = query.eq("category", category);
@@ -39,20 +39,23 @@ export async function fetchFeed(userId: string, category?: string): Promise<Feed
   if (!posts?.length) return [];
 
   const ids = posts.map(p => p.id);
-  const [{ data: likes }, { data: comments }, { data: myLikes }] = await Promise.all([
+  const userIds = Array.from(new Set(posts.map(p => p.user_id)));
+  const [{ data: likes }, { data: comments }, { data: myLikes }, { data: profs }] = await Promise.all([
     supabase.from("likes").select("post_id").in("post_id", ids),
     supabase.from("comments").select("post_id").in("post_id", ids),
     supabase.from("likes").select("post_id").in("post_id", ids).eq("user_id", userId),
+    supabase.from("profiles").select("id,username,display_name,avatar_url").in("id", userIds),
   ]);
   const lc: Record<string, number> = {};
   const cc: Record<string, number> = {};
   likes?.forEach(l => { lc[l.post_id] = (lc[l.post_id] ?? 0) + 1; });
   comments?.forEach(c => { cc[c.post_id] = (cc[c.post_id] ?? 0) + 1; });
   const mine = new Set(myLikes?.map(l => l.post_id) ?? []);
+  const pmap = new Map((profs ?? []).map(p => [p.id, p]));
 
-  return posts.map((p: any) => ({
+  return posts.map((p) => ({
     ...p,
-    profile: p.profiles,
+    profile: pmap.get(p.user_id) ?? null,
     like_count: lc[p.id] ?? 0,
     comment_count: cc[p.id] ?? 0,
     liked_by_me: mine.has(p.id),

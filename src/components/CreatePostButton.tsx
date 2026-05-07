@@ -14,13 +14,14 @@ import { Plus, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export function CreatePostButton({ onCreated }: { onCreated?: () => void }) {
-  const { user } = useAuth();
+  const { user, anonymousMode } = useAuth();
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<string>("general");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [anonymous, setAnonymous] = useState(false);
   const [busy, setBusy] = useState(false);
+  const effectiveAnon = anonymousMode || anonymous;
 
   const submit = async () => {
     if (!user) return;

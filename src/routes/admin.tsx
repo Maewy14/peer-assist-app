@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronLeft, Loader2, Trash2 } from "lucide-react";
+import { ChevronLeft, Loader2, Trash2, Flag, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -22,12 +22,14 @@ function AdminPage() {
 }
 
 type Cat = { id: string; label: string; enabled: boolean };
+type Report = { id: string; post_id: string; reason: string; details: string | null; status: string; created_at: string; post?: { id: string; content: string; category: string } | null };
 
 function Admin() {
   const nav = useNavigate();
   const [cats, setCats] = useState<Cat[]>([]);
   const [welcome, setWelcome] = useState("");
   const [posts, setPosts] = useState<any[]>([]);
+  const [reports, setReports] = useState<Report[]>([]);
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
@@ -38,6 +40,14 @@ function Admin() {
     });
     const { data: ps } = await supabase.from("posts").select("id,content,category,created_at").order("created_at", { ascending: false }).limit(50);
     setPosts(ps ?? []);
+
+    const { data: rs } = await supabase.from("reports").select("id,post_id,reason,details,status,created_at").eq("status", "open").order("created_at", { ascending: false });
+    if (rs && rs.length) {
+      const ids = Array.from(new Set(rs.map(r => r.post_id)));
+      const { data: rp } = await supabase.from("posts").select("id,content,category").in("id", ids);
+      const map = new Map((rp ?? []).map(p => [p.id, p]));
+      setReports(rs.map(r => ({ ...r, post: map.get(r.post_id) ?? null })));
+    } else setReports([]);
   };
   useEffect(() => { load(); }, []);
 
@@ -62,6 +72,21 @@ function Admin() {
     load();
   };
 
+  const dismissReport = async (id: string) => {
+    const { error } = await supabase.from("reports").update({ status: "dismissed" }).eq("id", id);
+    if (error) return toast.error(error.message);
+    toast.success("Report dismissed");
+    load();
+  };
+
+  const deleteReportedPost = async (postId: string) => {
+    const { error } = await supabase.from("posts").delete().eq("id", postId);
+    if (error) return toast.error(error.message);
+    await supabase.from("reports").update({ status: "resolved" }).eq("post_id", postId);
+    toast.success("Post deleted & report resolved");
+    load();
+  };
+
   return (
     <>
       <header className="sticky top-0 z-30 flex items-center gap-2 bg-background/80 px-3 pt-4 backdrop-blur-xl">
@@ -69,6 +94,58 @@ function Admin() {
         <AppHeader title="Admin" subtitle="Manage your community" />
       </header>
       <div className="space-y-4 px-4 py-3">
+
+        <div className="rounded-3xl border border-destructive/30 bg-card p-5 shadow-soft">
+          <div className="mb-3 flex items-center gap-2">
+            <Flag className="h-5 w-5 text-destructive" />
+            <h3 className="font-semibold">Reports inbox</h3>
+            <span className="ml-auto rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">{reports.length} open</span>
+          </div>
+          {reports.length === 0 ? (
+            <p className="rounded-2xl bg-muted p-4 text-center text-xs text-muted-foreground">No open reports 🎉</p>
+          ) : (
+            <div className="space-y-2">
+              {reports.map(r => (
+                <div key={r.id} className="rounded-2xl bg-muted p-3">
+                  <div className="mb-1 flex items-center gap-2">
+                    <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-destructive">{r.reason}</span>
+                    <span className="text-[10px] text-muted-foreground">{new Date(r.created_at).toLocaleString()}</span>
+                  </div>
+                  {r.details && <p className="mb-2 text-xs italic text-muted-foreground">"{r.details}"</p>}
+                  {r.post ? (
+                    <div className="rounded-xl bg-card p-2 text-sm">
+                      <p className="text-[10px] font-medium uppercase text-muted-foreground">{r.post.category}</p>
+                      <p className="line-clamp-3">{r.post.content}</p>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-muted-foreground">Post no longer exists.</p>
+                  )}
+                  <div className="mt-2 flex gap-2">
+                    <Button size="sm" variant="outline" onClick={() => dismissReport(r.id)} className="rounded-xl">Dismiss</Button>
+                    {r.post && (
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button size="sm" className="rounded-xl bg-destructive text-destructive-foreground"><Trash2 className="mr-1 h-3 w-3" /> Delete post</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Delete reported post?</AlertDialogTitle>
+                            <AlertDialogDescription>The post will be permanently removed.</AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => deleteReportedPost(r.post!.id)} className="bg-destructive text-destructive-foreground">Delete</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="rounded-3xl border border-border bg-card p-5 shadow-soft">
           <h3 className="mb-3 font-semibold">Welcome message</h3>
           <Textarea value={welcome} onChange={e => setWelcome(e.target.value)} rows={2} maxLength={200} className="rounded-2xl" />

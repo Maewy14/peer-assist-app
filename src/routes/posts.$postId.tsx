@@ -20,7 +20,7 @@ function PostPage() {
 
 function PostDetail() {
   const { postId } = Route.useParams();
-  const { user } = useAuth();
+  const { user, anonymousMode } = useAuth();
   const nav = useNavigate();
   const [post, setPost] = useState<any>(null);
   const [author, setAuthor] = useState<any>(null);
@@ -60,7 +60,8 @@ function PostDetail() {
   const submit = async () => {
     if (!user || !text.trim()) return;
     setBusy(true);
-    const { error } = await supabase.from("comments").insert({ post_id: postId, user_id: user.id, content: text.trim(), is_anonymous: anon });
+    const isAnon = anonymousMode || anon;
+    const { error } = await supabase.from("comments").insert({ post_id: postId, user_id: user.id, content: text.trim(), is_anonymous: isAnon });
     setBusy(false);
     if (error) return toast.error(error.message);
     setText(""); setAnon(false); load();
@@ -96,7 +97,10 @@ function PostDetail() {
         </article>
 
         <h3 className="px-1 text-sm font-semibold text-muted-foreground">{comments.length} replies</h3>
-        <div className="space-y-2">
+        <div className="max-h-[55vh] overflow-y-auto space-y-2 rounded-2xl bg-muted/30 p-2">
+          {comments.length === 0 && (
+            <p className="px-2 py-4 text-center text-xs text-muted-foreground">Be the first to reply 💬</p>
+          )}
           {comments.map(c => {
             const cname = c.is_anonymous ? "Anonymous" : (c.profile?.display_name || c.profile?.username || "Student");
             return (
@@ -120,7 +124,8 @@ function PostDetail() {
           </Button>
         </div>
         <label className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-          <Switch checked={anon} onCheckedChange={setAnon} /> Reply anonymously
+          <Switch checked={anonymousMode || anon} disabled={anonymousMode} onCheckedChange={setAnon} />
+          {anonymousMode ? "Anonymous mode is on" : "Reply anonymously"}
         </label>
       </div>
     </div>

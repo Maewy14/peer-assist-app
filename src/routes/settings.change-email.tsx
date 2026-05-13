@@ -38,6 +38,11 @@ function ChangeEmail() {
     setBusy(false);
     if (error) return toast.error(error.message);
     setDone(true);
+    toast.success("Email updated — please sign in again");
+    setTimeout(async () => {
+      await supabase.auth.signOut();
+      nav({ to: "/auth" });
+    }, 2500);
   };
 
   return (
@@ -49,9 +54,9 @@ function ChangeEmail() {
       <div className="space-y-4 px-4 py-3">
         {done ? (
           <SuccessBox
-            title="Confirmation email sent ✉️"
-            desc={`We sent a verification link to ${newEmail}. Open it from your new inbox to finish updating your email.`}
-            onDone={() => nav({ to: "/settings" })}
+            title="Email change requested ✉️"
+            desc={`Check ${newEmail} for a verification link. For your security, you've been signed out — sign in again with your new email once verified.`}
+            onDone={async () => { await supabase.auth.signOut(); nav({ to: "/auth" }); }}
           />
         ) : (
           <div className="space-y-3 rounded-3xl border border-border bg-card p-5 shadow-soft">

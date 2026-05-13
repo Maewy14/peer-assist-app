@@ -52,6 +52,11 @@ function ChangePassword() {
     setSaving(false);
     if (error) return toast.error(error.message);
     setStep("done");
+    toast.success("Password updated — please sign in again");
+    setTimeout(async () => {
+      await supabase.auth.signOut();
+      nav({ to: "/auth" });
+    }, 2000);
   };
 
   return (
@@ -119,8 +124,8 @@ function ChangePassword() {
           <div className="rounded-3xl border border-green-500/30 bg-green-50 dark:bg-green-500/10 p-6 text-center shadow-soft">
             <CheckCircle2 className="mx-auto h-12 w-12 text-green-500" />
             <h2 className="mt-3 text-lg font-bold">Password changed ✓</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Your password has been updated successfully. You'll stay signed in on this device.</p>
-            <Button onClick={() => nav({ to: "/settings" })} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Back to Settings</Button>
+            <p className="mt-1 text-sm text-muted-foreground">Your password has been updated successfully. For your security, please sign in again with your new password.</p>
+            <Button onClick={async () => { await supabase.auth.signOut(); nav({ to: "/auth" }); }} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Go to sign in</Button>
           </div>
         )}
       </div>

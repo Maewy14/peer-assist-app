@@ -13,13 +13,14 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as FriendsRouteImport } from './routes/friends'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AiRouteImport } from './routes/ai'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SettingsChangePasswordRouteImport } from './routes/settings.change-password'
 import { Route as SettingsChangeEmailRouteImport } from './routes/settings.change-email'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
+import { Route as ChatsFriendIdRouteImport } from './routes/chats.$friendId'
 
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
@@ -41,6 +42,11 @@ const NotificationsRoute = NotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FriendsRoute = FriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -49,11 +55,6 @@ const AuthRoute = AuthRouteImport.update({
 const AiRoute = AiRouteImport.update({
   id: '/ai',
   path: '/ai',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -76,29 +77,36 @@ const PostsPostIdRoute = PostsPostIdRouteImport.update({
   path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatsFriendIdRoute = ChatsFriendIdRouteImport.update({
+  id: '/chats/$friendId',
+  path: '/chats/$friendId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/auth': typeof AuthRoute
+  '/friends': typeof FriendsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRouteWithChildren
+  '/chats/$friendId': typeof ChatsFriendIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/auth': typeof AuthRoute
+  '/friends': typeof FriendsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRouteWithChildren
+  '/chats/$friendId': typeof ChatsFriendIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
@@ -106,13 +114,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/ai': typeof AiRoute
   '/auth': typeof AuthRoute
+  '/friends': typeof FriendsRoute
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRouteWithChildren
+  '/chats/$friendId': typeof ChatsFriendIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
@@ -121,39 +130,42 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
     | '/ai'
     | '/auth'
+    | '/friends'
     | '/notifications'
     | '/profile'
     | '/reset-password'
     | '/settings'
+    | '/chats/$friendId'
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/ai'
     | '/auth'
+    | '/friends'
     | '/notifications'
     | '/profile'
     | '/reset-password'
     | '/settings'
+    | '/chats/$friendId'
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
   id:
     | '__root__'
     | '/'
-    | '/admin'
     | '/ai'
     | '/auth'
+    | '/friends'
     | '/notifications'
     | '/profile'
     | '/reset-password'
     | '/settings'
+    | '/chats/$friendId'
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
@@ -161,13 +173,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
   AiRoute: typeof AiRoute
   AuthRoute: typeof AuthRoute
+  FriendsRoute: typeof FriendsRoute
   NotificationsRoute: typeof NotificationsRoute
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRouteWithChildren
+  ChatsFriendIdRoute: typeof ChatsFriendIdRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
 }
 
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/friends': {
+      id: '/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof FriendsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -213,13 +233,6 @@ declare module '@tanstack/react-router' {
       path: '/ai'
       fullPath: '/ai'
       preLoaderRoute: typeof AiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chats/$friendId': {
+      id: '/chats/$friendId'
+      path: '/chats/$friendId'
+      fullPath: '/chats/$friendId'
+      preLoaderRoute: typeof ChatsFriendIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -269,15 +289,26 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
   AiRoute: AiRoute,
   AuthRoute: AuthRoute,
+  FriendsRoute: FriendsRoute,
   NotificationsRoute: NotificationsRoute,
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRouteWithChildren,
+  ChatsFriendIdRoute: ChatsFriendIdRoute,
   PostsPostIdRoute: PostsPostIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

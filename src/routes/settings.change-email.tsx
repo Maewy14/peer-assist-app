@@ -38,6 +38,11 @@ function ChangeEmail() {
     setBusy(false);
     if (error) return toast.error(error.message);
     setDone(true);
+    toast.success("Email updated — please sign in again");
+    setTimeout(async () => {
+      await supabase.auth.signOut();
+      nav({ to: "/auth" });
+    }, 2500);
   };
 
   return (
@@ -49,9 +54,9 @@ function ChangeEmail() {
       <div className="space-y-4 px-4 py-3">
         {done ? (
           <SuccessBox
-            title="Confirmation email sent ✉️"
-            desc={`We sent a verification link to ${newEmail}. Open it from your new inbox to finish updating your email.`}
-            onDone={() => nav({ to: "/settings" })}
+            title="Email change requested ✉️"
+            desc={`Check ${newEmail} for a verification link. For your security, you've been signed out — sign in again with your new email once verified.`}
+            onDone={async () => { await supabase.auth.signOut(); nav({ to: "/auth" }); }}
           />
         ) : (
           <div className="space-y-3 rounded-3xl border border-border bg-card p-5 shadow-soft">
@@ -99,7 +104,7 @@ function SuccessBox({ title, desc, onDone }: { title: string; desc: string; onDo
       <CheckCircle2 className="mx-auto h-12 w-12 text-green-500" />
       <h2 className="mt-3 text-lg font-bold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
-      <Button onClick={onDone} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Back to Settings</Button>
+      <Button onClick={onDone} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Go to sign in</Button>
     </div>
   );
 }

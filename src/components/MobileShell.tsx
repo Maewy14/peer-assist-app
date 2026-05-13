@@ -1,12 +1,12 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, Bell, Sparkles, User, Settings } from "lucide-react";
+import { Home, Users, Bell, User, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const tabs = [
   { to: "/", icon: Home, label: "Home" },
+  { to: "/friends", icon: Users, label: "Friends" },
   { to: "/notifications", icon: Bell, label: "Alerts" },
-  { to: "/ai", icon: Sparkles, label: "Trends" },
   { to: "/profile", icon: User, label: "Profile" },
   { to: "/settings", icon: Settings, label: "Settings" },
 ] as const;

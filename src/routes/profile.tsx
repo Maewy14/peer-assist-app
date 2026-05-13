@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { fetchFeed, PostCard, FeedPost } from "@/components/PostCard";
-import { Camera, Loader2, Shield, EyeOff } from "lucide-react";
+import { Camera, Loader2, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { formatDistanceToNow } from "date-fns";
@@ -20,7 +20,7 @@ function ProfilePage() {
 type CommentRow = { id: string; content: string; is_anonymous: boolean; created_at: string; post_id: string };
 
 function Profile() {
-  const { user, isAdmin, anonymousMode, refreshAnonymous } = useAuth();
+  const { user, anonymousMode, refreshAnonymous } = useAuth();
   const [profile, setProfile] = useState<{ username: string; display_name: string | null; avatar_url: string | null; bio: string | null } | null>(null);
   const [posts, setPosts] = useState<FeedPost[]>([]);
   const [comments, setComments] = useState<CommentRow[]>([]);
@@ -67,7 +67,7 @@ function Profile() {
 
   return (
     <>
-      <AppHeader title="Profile" right={isAdmin ? <Link to="/admin" className="rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground"><Shield className="mr-1 inline h-3 w-3" />Admin</Link> : undefined} />
+      <AppHeader title="Profile" />
       <div className="px-4 py-3">
         <div className="rounded-3xl bg-gradient-primary p-5 text-primary-foreground shadow-card">
           <div className="flex items-center gap-4">

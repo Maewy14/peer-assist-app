@@ -104,7 +104,7 @@ function SuccessBox({ title, desc, onDone }: { title: string; desc: string; onDo
       <CheckCircle2 className="mx-auto h-12 w-12 text-green-500" />
       <h2 className="mt-3 text-lg font-bold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
-      <Button onClick={onDone} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Back to Settings</Button>
+      <Button onClick={onDone} className="mt-4 rounded-2xl bg-gradient-primary text-primary-foreground">Go to sign in</Button>
     </div>
   );
 }

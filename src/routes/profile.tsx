@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const _Link = Link;
 import { useEffect, useRef, useState } from "react";
 import { Protected } from "@/components/Protected";
 import { MobileShell } from "@/components/MobileShell";

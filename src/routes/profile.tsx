@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { fetchFeed, PostCard, FeedPost } from "@/components/PostCard";
-import { Camera, Loader2, EyeOff } from "lucide-react";
+import { Camera, Loader2, EyeOff, Settings as SettingsIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { formatDistanceToNow } from "date-fns";

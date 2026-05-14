@@ -6,7 +6,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { fetchFeed, PostCard, FeedPost } from "@/components/PostCard";
-import { Camera, Loader2, EyeOff } from "lucide-react";
+import { Camera, Loader2, EyeOff, Settings as SettingsIcon } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { formatDistanceToNow } from "date-fns";
@@ -89,6 +89,14 @@ function Profile() {
             </div>
           </div>
         </div>
+
+        <Link to="/settings" className="mt-4 flex items-center gap-3 rounded-3xl border border-border bg-card p-4 shadow-soft transition hover:shadow-card">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400"><SettingsIcon className="h-4 w-4" /></span>
+          <div className="flex-1">
+            <p className="text-sm font-bold text-blue-600 dark:text-blue-400 underline-offset-2 hover:underline">Settings</p>
+            <p className="text-xs text-muted-foreground">Theme, change email, change password, log out</p>
+          </div>
+        </Link>
 
         <div className="mt-4 flex items-center justify-between rounded-3xl border border-border bg-card p-4 shadow-soft">
           <div className="flex items-center gap-3">

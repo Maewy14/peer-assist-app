@@ -71,15 +71,16 @@ function Notifications() {
             <BellOff className="h-8 w-8" />You're all caught up 🎉
           </div>
         ) : items.map(n => {
-          const name = n.actor?.display_name || n.actor?.username || "Someone";
           const Icon = n.type === "like" ? Heart : MessageCircle;
-          const verb = n.type === "like" ? "liked your post" : "commented on your post";
           const tone = n.type === "like" ? "text-primary" : "text-[var(--color-cat-academic)]";
+          const name = n.anonymous ? "An anonymous" : (n.actor?.display_name || n.actor?.username || "Someone");
+          const verb = n.type === "like" ? (n.anonymous ? "has liked your post" : "liked your post") : (n.anonymous ? "has commented in your post" : "commented on your post");
+          const initial = n.anonymous ? "?" : name.charAt(0).toUpperCase();
           return (
             <button key={n.id} onClick={() => open(n)}
               className={`flex w-full items-center gap-3 rounded-2xl border border-border p-3 text-left shadow-soft transition hover:shadow-card ${n.read ? "bg-card" : "bg-accent"}`}>
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-primary text-sm font-semibold text-primary-foreground">
-                {n.actor?.avatar_url ? <img src={n.actor.avatar_url} className="h-full w-full rounded-full object-cover" /> : name.charAt(0).toUpperCase()}
+                {!n.anonymous && n.actor?.avatar_url ? <img src={n.actor.avatar_url} className="h-full w-full rounded-full object-cover" /> : initial}
               </div>
               <div className="flex-1 leading-tight">
                 <p className="text-sm"><span className="font-semibold">{name}</span> <span className="text-muted-foreground">{verb}</span></p>

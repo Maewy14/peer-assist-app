@@ -21,9 +21,10 @@ export function MobileShell({ children }: { children: ReactNode }) {
 
   const refresh = async () => {
     if (!user) return;
+    const seenAt = localStorage.getItem(`friends_seen_at_${user.id}`) ?? "1970-01-01T00:00:00Z";
     const [{ count: pending }, { count: unreadMsg }, { count: unreadNotif }] = await Promise.all([
       supabase.from("friendships").select("id", { count: "exact", head: true })
-        .eq("addressee_id", user.id).eq("status", "pending"),
+        .eq("addressee_id", user.id).eq("status", "pending").gt("created_at", seenAt),
       supabase.from("messages").select("id", { count: "exact", head: true })
         .eq("recipient_id", user.id).eq("read", false),
       supabase.from("notifications").select("id", { count: "exact", head: true })
@@ -36,13 +37,15 @@ export function MobileShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!user) return;
     refresh();
+    const onRefresh = () => refresh();
+    window.addEventListener("shell-refresh", onRefresh);
     const ch = supabase
       .channel(`shell-${user.id}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, refresh)
       .on("postgres_changes", { event: "*", schema: "public", table: "messages", filter: `recipient_id=eq.${user.id}` }, refresh)
       .on("postgres_changes", { event: "*", schema: "public", table: "friendships", filter: `addressee_id=eq.${user.id}` }, refresh)
       .subscribe();
-    return () => { supabase.removeChannel(ch); };
+    return () => { supabase.removeChannel(ch); window.removeEventListener("shell-refresh", onRefresh); };
   }, [user?.id, pathname]);
 
   return (

@@ -92,6 +92,12 @@ function AuthPage() {
               <ForgotPasswordLink />
             )}
           </form>
+          <div className="my-4 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-xs text-muted-foreground">or</span>
+            <div className="h-px flex-1 bg-border" />
+          </div>
+          <GoogleButton />
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">By continuing, you agree to be kind. 💜</p>
       </div>

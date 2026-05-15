@@ -48,6 +48,10 @@ function Chat() {
       setMsgs((ms ?? []) as Msg[]);
       setLoading(false);
       setTimeout(() => endRef.current?.scrollIntoView({ behavior: "auto" }), 50);
+      // Mark incoming messages as read
+      await supabase.from("messages").update({ read: true })
+        .eq("recipient_id", user.id).eq("sender_id", friendId).eq("read", false);
+      window.dispatchEvent(new Event("shell-refresh"));
     })();
   }, [user?.id, friendId]);
 

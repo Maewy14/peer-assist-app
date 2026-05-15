@@ -58,11 +58,15 @@ function Chat() {
   useEffect(() => {
     if (!user) return;
     const channel = supabase.channel(`chat-${user.id}-${friendId}`)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, payload => {
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, async payload => {
         const m = payload.new as Msg;
         if ((m.sender_id === user.id && m.recipient_id === friendId) || (m.sender_id === friendId && m.recipient_id === user.id)) {
           setMsgs(prev => prev.some(x => x.id === m.id) ? prev : [...prev, m]);
           setTimeout(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), 30);
+          if (m.sender_id === friendId && m.recipient_id === user.id) {
+            await supabase.from("messages").update({ read: true }).eq("id", m.id);
+            window.dispatchEvent(new Event("shell-refresh"));
+          }
         }
       }).subscribe();
     return () => { supabase.removeChannel(channel); };

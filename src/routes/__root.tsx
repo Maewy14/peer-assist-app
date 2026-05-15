@@ -85,8 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Peer Assists App — A safe space for university students" },
       { name: "twitter:description", content: "Peer Assist App. Secure student hub to manage profiles, update email & password, and stay connected with campus events, resources, and peers." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/74a005e9-23b8-48a3-bd12-0d0117a6edce/id-preview-0f110a9c--04b2f03f-24f5-49c8-a2b0-d1086999b72d.lovable.app-1778744496644.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/74a005e9-23b8-48a3-bd12-0d0117a6edce/id-preview-0f110a9c--04b2f03f-24f5-49c8-a2b0-d1086999b72d.lovable.app-1778744496644.png" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/827e87a7-b1fa-44a0-a7b1-c46b15c8e579" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/827e87a7-b1fa-44a0-a7b1-c46b15c8e579" },
     ],
     links: [
       {

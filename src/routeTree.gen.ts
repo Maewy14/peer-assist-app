@@ -17,6 +17,7 @@ import { Route as FriendsRouteImport } from './routes/friends'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as SettingsChangePasswordRouteImport } from './routes/settings.change-password'
 import { Route as SettingsChangeEmailRouteImport } from './routes/settings.change-email'
 import { Route as PostsPostIdRouteImport } from './routes/posts.$postId'
@@ -62,6 +63,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsIndexRoute = SettingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SettingsRoute,
+} as any)
 const SettingsChangePasswordRoute = SettingsChangePasswordRouteImport.update({
   id: '/change-password',
   path: '/change-password',
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
+  '/settings/': typeof SettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -105,11 +112,11 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/settings': typeof SettingsRouteWithChildren
   '/chats/$friendId': typeof ChatsFriendIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
+  '/settings': typeof SettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +132,7 @@ export interface FileRoutesById {
   '/posts/$postId': typeof PostsPostIdRoute
   '/settings/change-email': typeof SettingsChangeEmailRoute
   '/settings/change-password': typeof SettingsChangePasswordRoute
+  '/settings/': typeof SettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +149,7 @@ export interface FileRouteTypes {
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
+    | '/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,11 +159,11 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/profile'
     | '/reset-password'
-    | '/settings'
     | '/chats/$friendId'
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
+    | '/settings'
   id:
     | '__root__'
     | '/'
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/posts/$postId'
     | '/settings/change-email'
     | '/settings/change-password'
+    | '/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -242,6 +252,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings/': {
+      id: '/settings/'
+      path: '/'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof SettingsIndexRouteImport
+      parentRoute: typeof SettingsRoute
+    }
     '/settings/change-password': {
       id: '/settings/change-password'
       path: '/change-password'
@@ -276,11 +293,13 @@ declare module '@tanstack/react-router' {
 interface SettingsRouteChildren {
   SettingsChangeEmailRoute: typeof SettingsChangeEmailRoute
   SettingsChangePasswordRoute: typeof SettingsChangePasswordRoute
+  SettingsIndexRoute: typeof SettingsIndexRoute
 }
 
 const SettingsRouteChildren: SettingsRouteChildren = {
   SettingsChangeEmailRoute: SettingsChangeEmailRoute,
   SettingsChangePasswordRoute: SettingsChangePasswordRoute,
+  SettingsIndexRoute: SettingsIndexRoute,
 }
 
 const SettingsRouteWithChildren = SettingsRoute._addFileChildren(

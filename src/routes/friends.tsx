@@ -44,7 +44,13 @@ function Friends() {
     setFriendships(list);
     setLoading(false);
   };
-  useEffect(() => { load(); }, [user?.id]);
+  useEffect(() => {
+    load();
+    if (user) {
+      localStorage.setItem(`friends_seen_at_${user.id}`, new Date().toISOString());
+      window.dispatchEvent(new Event("shell-refresh"));
+    }
+  }, [user?.id]);
 
   const search = async () => {
     if (!user || !q.trim()) { setResults([]); return; }
